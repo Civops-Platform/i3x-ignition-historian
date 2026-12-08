@@ -1,14 +1,27 @@
 {
   "name": "@civops/i3x-ignition-historian",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Serves CESMII i3X history reads straight from an Ignition SQL historian on PostgreSQL, MySQL/MariaDB or SQL Server, with no copy of the data",
   "license": "MIT",
   "author": "CivOps (https://civops.io)",
   "type": "module",
   "main": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "keywords": ["i3x", "cesmii", "ignition", "historian", "postgres", "mysql", "sql-server", "smart-manufacturing"],
-  "engines": { "node": ">=22" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "i3x",
+    "cesmii",
+    "ignition",
+    "historian",
+    "postgres",
+    "mysql",
+    "sql-server",
+    "smart-manufacturing"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts"

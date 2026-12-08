@@ -18,7 +18,7 @@ sqlt_data_*       (tagid, intvalue, floatvalue, stringvalue, datevalue, datainte
 - Only the partitions that overlap the requested window are read; points come back in time order, capped at `maxPoints`.
 - `dataintegrity` → i3X quality: 192 and up **Good**, 64–191 **Uncertain**, below 64 **Bad**, missing **Uncertain**.
 - Partition names are checked as plain SQL identifiers before use; anything else is refused.
-- A historian that cannot answer makes `read()` reject. It never returns an empty series, which a client would read as "nothing happened".
+- A historian that cannot answer makes `read()` reject. So does a tag path the historian does not hold on that provider: that is a configuration error. It never returns an empty series, which a client would read as "nothing happened".
 
 Use a database login that can only `SELECT` the historian tables.
 
