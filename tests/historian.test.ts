@@ -35,12 +35,12 @@ test("two partitions, a retired tag id, case-insensitive paths, quality mapped, 
   } finally { await h.close(); }
 });
 
-test("one tag path bound to two attributes answers both; unknown tags answer nothing", async () => {
+test("one tag path bound to two attributes answers both; a tag path the historian does not hold fails the read", async () => {
   const h = new IgnitionSqlHistorian("plant-historian", postgresClient(await seeded()), "default");
   try {
     const pts = await h.read([...BOWL, { attributeId: "tag:bowl/copy", address: "LINE2/FILLER/BOWL_LEVEL" }], FROM, TO, 1000);
     assert.equal(pts.filter((p) => p.attributeId === "tag:bowl/copy").length, EXPECTED.length);
-    assert.deepEqual(await h.read([{ attributeId: "x", address: "no/such/tag" }], FROM, TO, 1000), []);
+    await assert.rejects(h.read([{ attributeId: "x", address: "no/such/tag" }], FROM, TO, 1000), /no tag no\/such\/tag on provider "default"/);
     assert.deepEqual(await h.read([], FROM, TO, 1000), []);
   } finally { await h.close(); }
 });

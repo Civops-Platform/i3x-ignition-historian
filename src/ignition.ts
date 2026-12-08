@@ -132,7 +132,10 @@ export class IgnitionSqlHistorian implements HistorianAdapter {
       `SELECT te.id AS id, lower(te.tagpath) AS tagpath FROM sqlth_te te
          JOIN sqlth_scinfo sc ON sc.id = te.scid JOIN sqlth_drv d ON d.id = sc.drvid
         WHERE d.provider = ? AND lower(te.tagpath) IN (?)`, [this.provider, paths]);
-    if (!te.length) return [];
+    // A path the historian does not hold is a configuration error, not "nothing happened".
+    const known = new Set(te.map((r) => String(r.tagpath)));
+    const missing = paths.filter((x) => !known.has(x));
+    if (missing.length) throw new Error(`no tag ${missing.join(", ")} on provider "${this.provider}"`);
     const pathOf = new Map(te.map((r) => [Number(r.id), String(r.tagpath)]));
     const parts = await this.db.query(
       `SELECT p.pname AS pname FROM sqlth_partitions p JOIN sqlth_drv d ON d.id = p.drvid
